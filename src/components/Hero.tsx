@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import styled from 'styled-components';
 import { productImages } from '../data/productImages';
 import { floaty, shine } from '../styles/GlobalStyle';
@@ -139,23 +140,80 @@ const InfoRow = styled.ul`
 
 
 const Featured = styled.div`
-  display: flex;
-  gap: 14px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
   margin: 44px auto 0;
-  max-width: 760px;
+  max-width: 780px;
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    max-width: 440px;
+  }
   figure {
-    flex: 1;
-    max-width: 170px;
+    margin: 0;
     background: #fff;
     border: 1px solid ${({ theme }) => theme.colors.line};
     border-radius: ${({ theme }) => theme.radius.md};
     overflow: hidden;
-    box-shadow: ${({ theme }) => theme.shadow.card};
+    box-shadow: 0 14px 34px rgba(11, 110, 60, 0.16), 0 3px 10px rgba(31, 41, 55, 0.08);
+    animation: breatheA 5.2s ease-in-out infinite;
+    will-change: transform;
   }
-  img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-  figcaption { font-weight: 700; font-size: 13.5px; padding: 9px 6px; color: ${({ theme }) => theme.colors.greenDark}; }
-  @media (max-width: 560px) { gap: 9px; figcaption { font-size: 12px; } }
+  figure:nth-child(even) { animation-name: breatheB; }
+  .ph {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: ${({ theme }) => theme.colors.cream};
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    filter: saturate(1.14) contrast(1.05) brightness(1.02);
+  }
+  .shine {
+    position: absolute;
+    inset: -20% auto -20% 0;
+    width: 55%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), rgba(245, 179, 1, 0.28), transparent);
+    transform: translateX(calc(-160% + var(--scroll-shine, 0px))) skewX(-14deg);
+    opacity: 0.9;
+  }
+  .glow {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 46%;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(245, 179, 1, 0.22), transparent);
+    opacity: calc(0.35 + var(--glow-pulse, 0));
+  }
+  figcaption {
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1.25;
+    padding: 11px 8px 12px;
+    color: ${({ theme }) => theme.colors.greenDark};
+    background: #fff;
+  }
+  @keyframes breatheA {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-7px) scale(1.03); }
+  }
+  @keyframes breatheB {
+    0%, 100% { transform: translateY(-7px) scale(1.03); }
+    50% { transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    figure { animation: none; }
+    .shine { display: none; }
+  }
 `;
 
 const Chips = styled.nav`
@@ -218,11 +276,25 @@ export function Hero() {
             54 produtos com foto e preço
           </li>
         </InfoRow>
-        <Featured aria-label="Destaques da loja">
-          <figure><img src={productImages["coxinha-de-frango-c-catupiry-1-2kg"]} alt="Coxinha de frango com catupiry" width={480} height={480} loading="eager" decoding="async" /><figcaption>Coxinha c/ catupiry</figcaption></figure>
-          <figure><img src={productImages["acai-zero-acucar-500ml"]} alt="Açaí zero açúcar 500ml" width={480} height={480} loading="eager" decoding="async" /><figcaption>Açaí 500ml</figcaption></figure>
-          <figure><img src={productImages["pao-de-queijo-1kg"]} alt="Pão de queijo 1kg" width={480} height={480} loading="eager" decoding="async" /><figcaption>Pão de queijo</figcaption></figure>
-          <figure><img src={productImages["guarana-antarctica-diet"]} alt="Guaraná Antarctica Diet" width={480} height={480} loading="eager" decoding="async" /><figcaption>Guaraná Diet</figcaption></figure>
+        <Featured
+          aria-label="Destaques da loja"
+          style={{ '--scroll-shine': `${Math.min(420, Math.max(0, offset * 1.6))}px` } as CSSProperties}
+        >
+          {[
+            ['coxinha-de-frango-c-catupiry-1-2kg', 'Coxinha de frango com catupiry', 'Coxinha c/ catupiry'],
+            ['acai-zero-acucar-500ml', 'Açaí zero açúcar 500ml', 'Açaí 500ml'],
+            ['pao-de-queijo-1kg', 'Pão de queijo 1kg', 'Pão de queijo'],
+            ['guarana-antarctica-diet', 'Guaraná Antarctica Diet', 'Guaraná Diet'],
+          ].map(([slug, alt, label]) => (
+            <figure key={slug}>
+              <div className="ph">
+                <img src={productImages[slug]} alt={alt} width={480} height={600} loading="eager" decoding="async" />
+                <span className="glow" aria-hidden="true" />
+                <span className="shine" aria-hidden="true" />
+              </div>
+              <figcaption>{label}</figcaption>
+            </figure>
+          ))}
         </Featured>
         <Chips aria-label="Categorias">
           <a href="#catalogo">Farinhas</a>
