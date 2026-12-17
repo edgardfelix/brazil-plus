@@ -5,8 +5,8 @@ const Bar = styled.header`
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 40;
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   background: rgba(255, 249, 239, 0.78);
   border-bottom: 1px solid ${({ theme }) => theme.colors.line};
 `;

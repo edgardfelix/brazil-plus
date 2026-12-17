@@ -31,9 +31,7 @@ const Toolbar = styled.div`
   z-index: 20;
   padding: 14px;
   border-radius: ${({ theme }) => theme.radius.lg};
-  background: rgba(255, 249, 239, 0.86);
-  backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  background: rgba(255, 249, 239, 0.97);
   border: 1px solid ${({ theme }) => theme.colors.line};
   box-shadow: ${({ theme }) => theme.shadow.card};
   margin-bottom: 30px;
@@ -103,6 +101,8 @@ const CATEGORY_STYLE: Record<string, { bg: string; accent: string; letter: strin
 };
 
 const Card = styled.article`
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
   background: ${({ theme }) => theme.colors.paper};
   border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: ${({ theme }) => theme.radius.lg};
@@ -110,15 +110,28 @@ const Card = styled.article`
   display: flex;
   flex-direction: column;
   box-shadow: ${({ theme }) => theme.shadow.card};
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  transition: transform 0.25s ease;
   &:hover {
     transform: translateY(-6px);
     box-shadow: ${({ theme }) => theme.shadow.lift};
   }
 `;
 
+const CardPhoto = styled.div`
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+`;
+
 const CardArt = styled.div<{ $bg: string; $accent: string }>`
-  height: 118px;
+  aspect-ratio: 1 / 1;
   background:
     radial-gradient(120px 70px at 85% 15%, ${({ $accent }) => $accent}33, transparent 70%),
     radial-gradient(90px 60px at 8% 90%, ${({ $accent }) => $accent}26, transparent 70%),
@@ -276,10 +289,17 @@ export function Catalog({ onAdd }: { onAdd: (product: Product) => void }) {
             return (
               <Reveal key={product.id} delay={Math.min(index % 8, 4) * 60}>
                 <Card>
-                  <CardArt $bg={style.bg} $accent={style.accent} aria-hidden="true">
-                    {product.tag && <Tag>{product.tag}</Tag>}
-                    <span>{style.letter}</span>
-                  </CardArt>
+                  {product.image ? (
+                    <CardPhoto>
+                      {product.tag && <Tag>{product.tag}</Tag>}
+                      <img src={product.image} alt={product.name} width={480} height={480} loading="lazy" decoding="async" />
+                    </CardPhoto>
+                  ) : (
+                    <CardArt $bg={style.bg} $accent={style.accent} aria-hidden="true">
+                      {product.tag && <Tag>{product.tag}</Tag>}
+                      <span>{style.letter}</span>
+                    </CardArt>
+                  )}
                   <CardBody>
                     <h3>{product.name}</h3>
                     <small>{product.note ?? product.category}</small>

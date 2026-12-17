@@ -22,8 +22,8 @@ const Drawer = styled.aside<{ $open: boolean }>`
   height: 100dvh;
   width: min(420px, 92vw);
   background: rgba(255, 249, 239, 0.94);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border-left: 1px solid ${({ theme }) => theme.colors.line};
   box-shadow: ${({ theme }) => theme.shadow.lift};
   transform: translateX(${({ $open }) => ($open ? '0' : '105%')});

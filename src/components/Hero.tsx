@@ -1,11 +1,12 @@
 import styled from 'styled-components';
+import { productImages } from '../data/productImages';
 import { floaty, shine } from '../styles/GlobalStyle';
 import { useParallax } from '../hooks/useReveal';
 
 const Section = styled.section`
   position: relative;
   overflow: hidden;
-  padding: 150px 20px 90px;
+  padding: 132px 20px 64px;
   text-align: center;
   background:
     radial-gradient(560px 320px at 12% 8%, rgba(245, 179, 1, 0.28), transparent 65%),
@@ -22,7 +23,6 @@ const Orb = styled.div<{ $size: number; $color: string; $top: string; $left: str
   border-radius: 46% 54% 58% 42% / 48% 42% 58% 52%;
   background: ${({ $color }) => $color};
   opacity: 0.55;
-  filter: blur(2px);
   animation: ${floaty} 7s ease-in-out ${({ $delay }) => $delay}s infinite;
   pointer-events: none;
 `;
@@ -56,7 +56,6 @@ const Eyebrow = styled.p`
   border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: ${({ theme }) => theme.radius.sm};
   padding: 8px 14px;
-  backdrop-filter: blur(8px);
 `;
 
 const Title = styled.h1`
@@ -121,7 +120,6 @@ const Secondary = styled.a`
   padding: 16px 30px;
   border-radius: ${({ theme }) => theme.radius.md};
   border: 2px solid ${({ theme }) => theme.colors.green};
-  backdrop-filter: blur(8px);
   transition: transform 0.2s ease, background 0.2s ease;
   &:hover { transform: translateY(-3px); background: ${({ theme }) => theme.colors.greenSoft}; }
 `;
@@ -137,6 +135,45 @@ const InfoRow = styled.ul`
   color: ${({ theme }) => theme.colors.ink};
   li { display: flex; align-items: center; gap: 9px; }
   svg { color: ${({ theme }) => theme.colors.green}; }
+`;
+
+
+const Featured = styled.div`
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin: 44px auto 0;
+  max-width: 760px;
+  figure {
+    flex: 1;
+    max-width: 170px;
+    background: #fff;
+    border: 1px solid ${({ theme }) => theme.colors.line};
+    border-radius: ${({ theme }) => theme.radius.md};
+    overflow: hidden;
+    box-shadow: ${({ theme }) => theme.shadow.card};
+  }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  figcaption { font-weight: 700; font-size: 13.5px; padding: 9px 6px; color: ${({ theme }) => theme.colors.greenDark}; }
+  @media (max-width: 560px) { gap: 9px; figcaption { font-size: 12px; } }
+`;
+
+const Chips = styled.nav`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  margin-top: 26px;
+  a {
+    font-weight: 700;
+    font-size: 14px;
+    color: ${({ theme }) => theme.colors.greenDark};
+    background: #fff;
+    border: 2px solid ${({ theme }) => theme.colors.line};
+    border-radius: ${({ theme }) => theme.radius.sm};
+    padding: 8px 14px;
+  }
+  a:hover { border-color: ${({ theme }) => theme.colors.green}; }
 `;
 
 export function Hero() {
@@ -155,16 +192,16 @@ export function Hero() {
       <Content>
         <Eyebrow>Spring, Texas • by Bella's Brasil</Eyebrow>
         <Title>
-          O Brasil pertinho
+          Matou a saudade?
           <br />
-          de você<span className="plus">+</span> <span className="acai">açaí</span>
+          Tem Brasil<span className="plus">+</span> <span className="acai">açaí</span> aqui
         </Title>
         <Sub>
-          Mercearia brasileira completa, do pão de queijo ao açaí.
-          Monte seu pedido aqui e finalize no WhatsApp, sem fila e sem complicação.
+          Coxinha, pão de queijo, guaraná e açaí com preço na tela.
+          Monte o pedido em 1 minuto e finalize no WhatsApp.
         </Sub>
         <Actions>
-          <Primary href="#catalogo">Ver o catálogo</Primary>
+          <Primary href="#catalogo">Pedir agora pelo catálogo</Primary>
           <Secondary href="#como-pedir">Como pedir</Secondary>
         </Actions>
         <InfoRow>
@@ -178,9 +215,22 @@ export function Hero() {
           </li>
           <li>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" /></svg>
-            Pedido direto no WhatsApp
+            54 produtos com foto e preço
           </li>
         </InfoRow>
+        <Featured aria-label="Destaques da loja">
+          <figure><img src={productImages["coxinha-de-frango-c-catupiry-1-2kg"]} alt="Coxinha de frango com catupiry" width={480} height={480} loading="eager" decoding="async" /><figcaption>Coxinha c/ catupiry</figcaption></figure>
+          <figure><img src={productImages["acai-zero-acucar-500ml"]} alt="Açaí zero açúcar 500ml" width={480} height={480} loading="eager" decoding="async" /><figcaption>Açaí 500ml</figcaption></figure>
+          <figure><img src={productImages["pao-de-queijo-1kg"]} alt="Pão de queijo 1kg" width={480} height={480} loading="eager" decoding="async" /><figcaption>Pão de queijo</figcaption></figure>
+          <figure><img src={productImages["guarana-antarctica-diet"]} alt="Guaraná Antarctica Diet" width={480} height={480} loading="eager" decoding="async" /><figcaption>Guaraná Diet</figcaption></figure>
+        </Featured>
+        <Chips aria-label="Categorias">
+          <a href="#catalogo">Farinhas</a>
+          <a href="#catalogo">Frios e churrasco</a>
+          <a href="#catalogo">Salgadinhos de festa</a>
+          <a href="#catalogo">Polpa e açaí</a>
+          <a href="#catalogo">Mercearia</a>
+        </Chips>
       </Content>
     </Section>
   );

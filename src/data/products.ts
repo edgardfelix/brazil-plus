@@ -1,3 +1,4 @@
+import { productImages } from './productImages';
 export interface Product {
   id: string;
   name: string;
@@ -5,6 +6,7 @@ export interface Product {
   category: string;
   note?: string;
   tag?: string;
+  image?: string;
 }
 
 export const CATEGORIES = [
@@ -99,6 +101,11 @@ export const PRODUCTS: Product[] = [
   p('Forminha várias cores', 1.99, 'Mercearia', undefined, 'Festa'),
   p('Diamante Negro 300g (Ovo de Páscoa)', 39.99, 'Mercearia', undefined, 'Premium'),
 ];
+
+const NO_PHOTO = new Set(['leite-condensado-itambe']);
+for (const product of PRODUCTS) {
+  if (!NO_PHOTO.has(product.id)) product.image = productImages[product.id];
+}
 
 export const WHATSAPP_NUMBER = '13465318555';
 
